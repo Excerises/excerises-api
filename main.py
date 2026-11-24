@@ -16,6 +16,7 @@ from app.middleware import add_middleware
 from app.modules.admin.dashboard.router import router as admin_dashboard_router
 from app.modules.admin.exercises.router import router as admin_exercises_router
 from app.modules.admin.news.router import router as admin_news_router
+from app.modules.admin.notifications.router import router as admin_notifications_router
 from app.modules.admin.user.router import router as admin_user_router
 from app.modules.auth.router import router as auth_router
 from app.modules.news.router import router as news_router
@@ -64,6 +65,7 @@ app.include_router(admin_user_router)
 app.include_router(admin_dashboard_router)
 app.include_router(admin_exercises_router)
 app.include_router(admin_news_router)
+app.include_router(admin_notifications_router)
 app.include_router(news_router)
 app.include_router(storage_router)
 

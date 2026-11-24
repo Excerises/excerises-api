@@ -20,3 +20,9 @@ class NotificationMarkReadRequest(BaseModel):
 
 class NotificationMarkAllReadRequest(BaseModel):
     pass
+
+
+class NotificationCreateRequest(BaseModel):
+    user_id: str
+    title: str
+    description: str

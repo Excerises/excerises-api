@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.schemas import Notification
+from app.shared.utils.send_notification import NotificationPayload, send_notification
 
 
 async def get_notifications(db: AsyncSession, user_id: str):
@@ -81,4 +82,19 @@ async def delete_notification(db: AsyncSession, notification_id: int, user_id: s
         return None
     await db.delete(notification)
     await db.commit()
+    return notification
+
+
+async def create_notification(
+    db: AsyncSession, user_id: str, title: str, description: str
+):
+    """Create a new notification for a user."""
+    notification = await send_notification(
+        db,
+        NotificationPayload(
+            user_id=user_id,
+            title=title,
+            description=description,
+        ),
+    )
     return notification

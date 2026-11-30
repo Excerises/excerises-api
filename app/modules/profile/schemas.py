@@ -56,6 +56,7 @@ class ProfileAuthUpdateRequest(BaseModel):
 
 class ProgressResponse(BaseModel):
     streaks: int
+    sessions: int
     workouts: int
     minutes: float
     weeklyDurations: list[float]

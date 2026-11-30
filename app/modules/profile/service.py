@@ -85,6 +85,8 @@ async def get_progress(db: AsyncSession, user_id: str) -> dict:
         )
     ).all()
 
+    sessions = len(rows)
+
     workouts = (
         await db.execute(
             select(func.count(distinct(SessionExercise.exercise_id)))
@@ -114,6 +116,7 @@ async def get_progress(db: AsyncSession, user_id: str) -> dict:
 
     return {
         "streaks": streaks,
+        "sessions": sessions,
         "workouts": workouts,
         "minutes": seconds / 60,
         "weeklyDurations": weekly_durations,

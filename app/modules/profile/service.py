@@ -114,16 +114,13 @@ async def get_progress(db: AsyncSession, user_id: str) -> dict:
         if 0 <= offset < 7:
             weekly_durations[offset] += duration or 0
 
-    # averages from last 30 days
     thirty_days_ago = today - timedelta(days=30)
     last_month_rows = [(ca, d) for ca, d in rows if ca.date() > thirty_days_ago]
     last_month_sessions = len(last_month_rows)
     last_month_seconds = sum(d or 0 for _, d in last_month_rows)
     last_month_days = len({ca.date() for ca, _ in last_month_rows})
 
-    avg_minutes_per_session = (
-        (last_month_seconds / 60) / last_month_sessions if last_month_sessions else 0
-    )
+    avg_minutes_per_day = (last_month_seconds / 60) / 30 if last_month_seconds else 0
     weeks_in_period = max((today - thirty_days_ago).days / 7, 1)
     avg_workout_day_per_week = (
         min(max(round(last_month_days / weeks_in_period), 1), 7)
@@ -137,6 +134,6 @@ async def get_progress(db: AsyncSession, user_id: str) -> dict:
         "workouts": workouts,
         "minutes": seconds / 60,
         "weeklyDurations": weekly_durations,
-        "avgMinutesPerSession": round(avg_minutes_per_session, 2),
+        "avgMinutesPerDay": round(avg_minutes_per_day, 2),
         "avgWorkoutDayPerWeek": avg_workout_day_per_week,
     }

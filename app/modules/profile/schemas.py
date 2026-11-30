@@ -60,3 +60,5 @@ class ProgressResponse(BaseModel):
     workouts: int
     minutes: float
     weeklyDurations: list[float]
+    avgMinutesPerSession: float
+    avgWorkoutDayPerWeek: int
